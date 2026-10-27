@@ -1170,12 +1170,7 @@ function panelHTML(p, st, hideCat) {
       `<span class="grade__sub">${g[labels]}</span>` +
     `</button>`
   ).join("");
-  let note = noteHTML(pid, "Trigger sentence — what tips you off to the pattern?", st.trigger, false);
-  if (hideCat) {
-    note = (st.trigger || "").trim()
-      ? `<span class="file-note">Your note shows after you grade</span>`
-      : "";
-  }
+  const note = noteHTML(pid, "Trigger sentence — what tips you off to the pattern?", st.trigger, false);
   return (
     `<span class="panel-label">GRADE YOUR ATTEMPT — SOLVE IT BLIND FIRST</span>` +
     `<div class="grades">${cards}</div>` +

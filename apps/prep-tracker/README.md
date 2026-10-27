@@ -104,8 +104,9 @@ reload and after a `grade.py` write.
 Fast climbs one box at a time; any other grade sets that grade's box, so a miss drops the
 problem down. A quick rep can hold box 6 but never earn it: it lands on box 5 instead.
 
-**Write the trigger sentence** after each grade, in the panel that stays open — e.g. *"sorted
-array + find a pair → two pointers from both ends."* It saves automatically.
+Your saved trigger sentence appears whenever you open a problem, including before grading.
+**Write or update it after each grade** — e.g. *"sorted array + find a pair → two pointers
+from both ends."* It saves automatically.
 
 **Done today** keeps every problem graded today on screen, with its category.
 
