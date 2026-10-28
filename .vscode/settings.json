@@ -4,5 +4,8 @@
         "editor.tabSize": 4,
         "editor.insertSpaces": true,
         "editor.detectIndentation": false
-    }
+    },
+    "python.testing.pytestArgs": ["lld"],
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestEnabled": true
 }

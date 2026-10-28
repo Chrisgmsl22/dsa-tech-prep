@@ -14,6 +14,7 @@ const CATEGORY_META = {
   backtracking: { label: "Backtracking", glyph: "⌥" },
   grids: { label: "Grids", glyph: "▦" },
   graphs: { label: "Graphs", glyph: "◈" },
+  lld: { label: "Low-Level Design", glyph: "◇" },
   dp: { label: "Dynamic Programming", glyph: "Σ" },
   recursion: { label: "Recursion", glyph: "↺" },
 };

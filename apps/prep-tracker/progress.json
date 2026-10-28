@@ -133,11 +133,18 @@
     "trigger": "Binary search, keep going until you dont have a valid answer"
   },
   "binary_search#8": {
-    "attempts": 0,
-    "box": 2,
-    "due": "2026-09-06",
-    "last": null,
-    "trigger": ""
+    "attempts": 1,
+    "box": 1,
+    "due": "2026-10-28",
+    "kind": "full",
+    "last": "2026-10-27",
+    "prev": {
+      "attempts": 0,
+      "box": 2,
+      "due": "2026-09-06",
+      "last": null
+    },
+    "trigger": "binary search applied to answer, compute bananas/hour, see if its valid for all elements in array"
   },
   "dp#1": {
     "attempts": 0,
@@ -371,10 +378,17 @@
     "trigger": "Stack, stack results, pop useful elements, make operations. Trick here is to learn how to truncate an operation"
   },
   "stacks#4": {
-    "attempts": 1,
-    "box": 2,
-    "due": "2026-09-25",
-    "last": "2026-09-22",
+    "attempts": 2,
+    "box": 3,
+    "due": "2026-11-03",
+    "kind": "full",
+    "last": "2026-10-27",
+    "prev": {
+      "attempts": 1,
+      "box": 2,
+      "due": "2026-09-25",
+      "last": "2026-09-22"
+    },
     "trigger": "Monotonic stack, while stack exists and a condition is met, keep popping and compute the result.\nDo not store temps, but the actual indices, when them we can get the values"
   },
   "trees#1": {

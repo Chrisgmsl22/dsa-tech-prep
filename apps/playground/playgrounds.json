@@ -1,6 +1,14 @@
 {
   "playgrounds": [
     {
+      "category": "lld",
+      "slug": "strategy_payments",
+      "title": "Strategy: Payment Methods",
+      "blurb": "Follow the client-selected payment strategy into Checkout, through delegation, and back with the result.",
+      "tags": ["strategy", "polymorphism", "dependency injection"],
+      "source": "lld/patterns/01_strategy/strategy.py"
+    },
+    {
       "category": "graphs",
       "slug": "traverse_graph_using_dfs",
       "title": "Depth-First Traversal",

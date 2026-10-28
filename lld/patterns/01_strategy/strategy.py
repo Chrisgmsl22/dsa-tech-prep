@@ -18,7 +18,7 @@ from abc import ABC, abstractmethod
 # first, we define the interface contract
 class IPaymentStrategy(ABC):
     @abstractmethod
-    def make_payment(self, amount: int) -> None:
+    def make_payment(self, amount: int) -> str:
         pass
 
 
@@ -28,22 +28,31 @@ class CreditCardPayment(IPaymentStrategy):
     def __init__(self, card_number: str) -> None:
         self.card_number =  card_number
 
-    def make_payment(self, amount: int) -> None:
-        print(f"Making a {amount} payment with card number: {self.card_number}")
+    def make_payment(self, amount: int) -> str:
+        return f"Making a {amount} payment with card number: {self.card_number}"
 
 
 class PayPalPayment(IPaymentStrategy):
     def __init__(self, acct_num: str) -> None:
         self.acct_num = acct_num
     
-    def make_payment(self, amount: int) -> None:
-        print(f"Making a {amount} payment with {self.acct_num} Paypal account")
+    def make_payment(self, amount: int) -> str:
+        return f"Making a {amount} payment with {self.acct_num} Paypal account"
 
 class CryptoPayment(IPaymentStrategy):
     def __init__(self, wallet_addr: str) -> None:
         self.wallet_addr = wallet_addr
     
-    def make_payment(self, amount: int) -> None:
-        print(f"Making a {amount} payment with {self.wallet_addr} Cyrpto acct")
+    def make_payment(self, amount: int) -> str:
+        return f"Making a {amount} payment with {self.wallet_addr} Cyrpto acct"
 
 # Now we need a context class
+# Context class
+class Checkout:
+    def __init__(self, payment_strategy: IPaymentStrategy) -> None:
+        self.payment_strategy = payment_strategy
+    
+    def pay(self, amount: int) -> str:
+        return self.payment_strategy.make_payment(amount)
+    
+## The pattern here is that Checkout can use a new payment method without changes to its own code. The client chooses the behavior; Checkout uses it through the shared interface

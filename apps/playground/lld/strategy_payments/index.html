@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0e12">
+  <title>Strategy: Payment Methods | Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="back" href="../../index.html">← Playground</a>
+      <span class="eyebrow">LOW-LEVEL DESIGN / PATTERN 01</span>
+    </header>
+
+    <section class="intro">
+      <p class="kicker">ONE CHECKOUT · THREE PAYMENT BEHAVIORS</p>
+      <h1>Strategy <span>/</span> Payment methods</h1>
+      <p class="lede">The client picks the behavior. Checkout keeps the same job: delegate <code>make_payment(amount)</code> through its stored reference.</p>
+    </section>
+
+    <section class="controls panel" aria-label="Playback controls">
+      <label class="field strategy-field">Strategy
+        <select id="strategy">
+          <option value="card">Credit card</option>
+          <option value="paypal">PayPal</option>
+          <option value="crypto">Crypto</option>
+        </select>
+      </label>
+      <label class="field amount-field">Amount
+        <span class="amount-wrap"><span>$</span><input id="amount" type="number" value="42" min="1" max="999999" step="1" inputmode="numeric"></span>
+      </label>
+      <div class="transport">
+        <button id="play" class="primary" type="button">▶ Play</button>
+        <button id="step" type="button">Step →</button>
+        <button id="reset" type="button">↺ Reset</button>
+      </div>
+      <label class="speed">Speed <input id="speed" type="range" min="350" max="1400" step="50" value="850"><span id="speed-label">Normal</span></label>
+    </section>
+
+    <section class="stage panel" aria-label="Strategy execution">
+      <div class="stage-head"><div><p class="eyebrow">EXECUTION TRACE</p><h2>Follow the reference</h2></div><span id="step-count" class="step-count">FRAME 1 / 6</span></div>
+      <div class="flow">
+        <article class="node" id="client-node"><span class="node-label">CALLER</span><strong>Client</strong><p id="client-detail">Chooses CreditCardPayment</p></article>
+        <span class="connector" id="link-choice"><small>creates</small>→</span>
+        <article class="node" id="strategy-node"><span class="node-label">CONCRETE STRATEGY</span><strong id="strategy-name">CreditCardPayment</strong><p id="strategy-detail">Implements the shared contract</p></article>
+        <span class="connector" id="link-inject"><small>injects reference</small>→</span>
+        <article class="node checkout" id="checkout-node"><span class="node-label">CONTEXT</span><strong>Checkout</strong><p id="checkout-detail">payment_strategy stores this reference</p></article>
+      </div>
+      <div class="contract"><span class="contract-mark">INTERFACE CONTRACT</span><code>IPaymentStrategy.make_payment(amount) → str</code><span class="contract-note">Shared shape. No separate call at runtime.</span></div>
+      <div class="call-row" id="call-row"><span class="call-arrow">←</span><div class="call-box" id="call-box"><span class="node-label">RUNTIME CALL · CHECKOUT → STRATEGY</span><code id="call-code">Checkout.pay(42) → make_payment(42)</code><p id="call-detail">Checkout forwards the amount to its stored strategy.</p></div></div>
+      <div class="result" id="result"><span class="result-icon">↩</span><div><span class="node-label">RETURN VALUE</span><code id="result-text">Making a 42 payment with card number: •••• 4242</code></div></div>
+      <div class="status-line"><span class="live-dot"></span><p id="status" aria-live="polite">Client chooses CreditCardPayment and creates it.</p></div>
+      <div class="timeline" id="timeline" aria-label="Execution frames"></div>
+    </section>
+
+    <section class="lower-grid">
+      <aside class="note panel"><p class="eyebrow">PATTERN SIGNAL</p><h2>What stays stable?</h2><p>Checkout does not ask which payment type it received. It calls the shared method on the object it already holds.</p><div class="signal"><span>same Checkout code</span><b>+</b><span>replaceable behavior</span></div></aside>
+      <details class="source panel"><summary>Original Python source <span>from <code>lld/patterns/01_strategy/strategy.py</code></span></summary><pre><code id="source-code"></code></pre></details>
+    </section>
+    <details class="caller-code panel"><summary>Caller demonstration snippet <span>credit card example with amount 42</span></summary><pre><code>payment_strategy = CreditCardPayment("•••• 4242")  # client chooses
+checkout = Checkout(payment_strategy)               # inject reference
+result = checkout.pay(42)                            # ask context to pay
+print(result)                                        # receive returned string</code></pre></details>
+    <footer>Illustrates object collaboration only. No payment is processed.</footer>
+  </main>
+</body>
+</html>
