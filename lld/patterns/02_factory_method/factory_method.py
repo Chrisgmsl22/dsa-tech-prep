@@ -10,4 +10,5 @@ Rules for this file:
 from abc import ABC, abstractmethod
 
 
+
 # TODO: write the smallest code that shows the shape of Factory Method.

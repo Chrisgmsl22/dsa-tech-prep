@@ -21,53 +21,90 @@
     <section class="intro">
       <p class="kicker">ONE CHECKOUT · THREE PAYMENT BEHAVIORS</p>
       <h1>Strategy <span>/</span> Payment methods</h1>
-      <p class="lede">The client picks the behavior. Checkout keeps the same job: delegate <code>make_payment(amount)</code> through its stored reference.</p>
+      <p class="lede">The caller chooses a payment object. Checkout holds that reference and delegates through one shared method.</p>
     </section>
 
     <section class="controls panel" aria-label="Playback controls">
-      <label class="field strategy-field">Strategy
+      <label class="field">Chosen strategy
         <select id="strategy">
           <option value="card">Credit card</option>
           <option value="paypal">PayPal</option>
           <option value="crypto">Crypto</option>
         </select>
       </label>
-      <label class="field amount-field">Amount
-        <span class="amount-wrap"><span>$</span><input id="amount" type="number" value="42" min="1" max="999999" step="1" inputmode="numeric"></span>
-      </label>
       <div class="transport">
         <button id="play" class="primary" type="button">▶ Play</button>
         <button id="step" type="button">Step →</button>
         <button id="reset" type="button">↺ Reset</button>
       </div>
-      <label class="speed">Speed <input id="speed" type="range" min="350" max="1400" step="50" value="850"><span id="speed-label">Normal</span></label>
+      <label class="speed">Speed
+        <select id="speed">
+          <option value="3000">Slow · 3 sec</option>
+          <option value="1500" selected>Normal · 1.5 sec</option>
+          <option value="600">Fast · 0.6 sec</option>
+        </select>
+      </label>
     </section>
 
-    <section class="stage panel" aria-label="Strategy execution">
-      <div class="stage-head"><div><p class="eyebrow">EXECUTION TRACE</p><h2>Follow the reference</h2></div><span id="step-count" class="step-count">FRAME 1 / 6</span></div>
-      <div class="flow">
-        <article class="node" id="client-node"><span class="node-label">CALLER</span><strong>Client</strong><p id="client-detail">Chooses CreditCardPayment</p></article>
-        <span class="connector" id="link-choice"><small>creates</small>→</span>
-        <article class="node" id="strategy-node"><span class="node-label">CONCRETE STRATEGY</span><strong id="strategy-name">CreditCardPayment</strong><p id="strategy-detail">Implements the shared contract</p></article>
-        <span class="connector" id="link-inject"><small>injects reference</small>→</span>
-        <article class="node checkout" id="checkout-node"><span class="node-label">CONTEXT</span><strong>Checkout</strong><p id="checkout-detail">payment_strategy stores this reference</p></article>
+    <section class="trace panel" aria-label="Strategy pattern diagram and execution">
+      <div class="trace-head">
+        <div><p class="eyebrow">OBJECT COLLABORATION</p><h2>Follow one payment</h2></div>
+        <span id="step-count" class="step-count">STEP 1 / 5</span>
       </div>
-      <div class="contract"><span class="contract-mark">INTERFACE CONTRACT</span><code>IPaymentStrategy.make_payment(amount) → str</code><span class="contract-note">Shared shape. No separate call at runtime.</span></div>
-      <div class="call-row" id="call-row"><span class="call-arrow">←</span><div class="call-box" id="call-box"><span class="node-label">RUNTIME CALL · CHECKOUT → STRATEGY</span><code id="call-code">Checkout.pay(42) → make_payment(42)</code><p id="call-detail">Checkout forwards the amount to its stored strategy.</p></div></div>
-      <div class="result" id="result"><span class="result-icon">↩</span><div><span class="node-label">RETURN VALUE</span><code id="result-text">Making a 42 payment with card number: •••• 4242</code></div></div>
-      <div class="status-line"><span class="live-dot"></span><p id="status" aria-live="polite">Client chooses CreditCardPayment and creates it.</p></div>
-      <div class="timeline" id="timeline" aria-label="Execution frames"></div>
+      <div class="diagram-wrap">
+        <svg id="diagram" class="diagram" viewBox="0 0 1000 600" role="img" aria-labelledby="diagram-title diagram-description">
+          <title id="diagram-title">Strategy pattern object relationships</title>
+          <desc id="diagram-description">The client creates and injects one payment strategy into Checkout. Checkout delegates make_payment through that object. All three payment classes implement the shared interface.</desc>
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker>
+          </defs>
+          <g class="edges" aria-hidden="true">
+            <path id="implements-card" class="edge implements" d="M765 125 L765 180"/><path id="implements-paypal" class="edge implements" d="M805 125 L805 300"/><path id="implements-crypto" class="edge implements" d="M845 125 L845 420"/>
+            <path id="edge-create" class="edge runtime" d="M230 277 C300 260 340 220 390 216" marker-end="url(#arrow)"/>
+            <path id="edge-inject" class="edge runtime" d="M230 300 L390 300" marker-end="url(#arrow)"/>
+            <path id="edge-delegate" class="edge runtime" d="M590 275 C650 260 650 215 700 215" marker-end="url(#arrow)"/>
+            <path id="edge-return-strategy" class="edge returning" d="M700 250 C650 285 650 310 590 310" marker-end="url(#arrow)"/>
+            <path id="edge-return-client" class="edge returning" d="M390 330 C330 365 300 350 230 330" marker-end="url(#arrow)"/>
+          </g>
+          <g class="edge-labels" aria-hidden="true">
+            <text id="label-create" x="300" y="225">creates selected object</text>
+            <text id="label-inject" x="270" y="288">passes reference</text>
+            <text id="label-delegate" x="610" y="250">make_payment(100)</text>
+            <text id="label-return" x="610" y="330">result string</text>
+          </g>
+          <g id="client-node" class="node client" transform="translate(40 250)">
+            <rect width="190" height="110" rx="12"/><text class="node-kind" x="18" y="27">CALLER</text><text class="node-title" x="18" y="59">Client</text><text id="client-state" class="node-sub" x="18" y="85">chooses behavior</text>
+          </g>
+          <g id="checkout-node" class="node context" transform="translate(390 235)">
+            <rect width="200" height="130" rx="12"/><text class="node-kind" x="18" y="28">CONTEXT</text><text class="node-title" x="18" y="62">Checkout</text><text id="checkout-state" class="node-sub" x="18" y="91">payment_strategy = ?</text><text class="node-sub" x="18" y="112">pay(amount)</text>
+          </g>
+          <g id="card-node" class="node strategy" transform="translate(700 180)">
+            <rect width="260" height="80" rx="10"/><text class="node-kind" x="16" y="25">CONCRETE STRATEGY</text><text class="node-title small" x="16" y="52">CreditCardPayment</text><text id="card-state" class="node-sub" x="16" y="69">ready</text>
+          </g>
+          <g id="paypal-node" class="node strategy" transform="translate(700 300)">
+            <rect width="260" height="80" rx="10"/><text class="node-kind" x="16" y="25">CONCRETE STRATEGY</text><text class="node-title small" x="16" y="52">PayPalPayment</text><text id="paypal-state" class="node-sub" x="16" y="69">ready</text>
+          </g>
+          <g id="crypto-node" class="node strategy" transform="translate(700 420)">
+            <rect width="260" height="80" rx="10"/><text class="node-kind" x="16" y="25">CONCRETE STRATEGY</text><text class="node-title small" x="16" y="52">CryptoPayment</text><text id="crypto-state" class="node-sub" x="16" y="69">ready</text>
+          </g>
+          <g id="interface-node" class="node contract" transform="translate(700 35)">
+            <rect width="260" height="90" rx="10"/><text class="node-kind" x="16" y="25">SHARED CONTRACT</text><text class="node-title small" x="16" y="51">IPaymentStrategy</text><text class="node-sub" x="16" y="73">make_payment(amount) → str</text>
+          </g>
+          <g id="legend" class="legend" transform="translate(40 535)">
+            <g id="legend-implements"><path class="legend-dash" d="M0 0 H44"/><text x="55" y="5">implements contract</text></g>
+            <g id="legend-runtime" transform="translate(245 0)"><path class="legend-solid" d="M0 0 H44" marker-end="url(#arrow)"/><text x="55" y="5">runtime object call</text></g>
+          </g>
+        </svg>
+      </div>
+      <div class="lesson">
+        <div class="lesson-title"><span class="live-dot"></span><span id="status" aria-live="polite">The client chooses CreditCardPayment.</span></div>
+        <code id="code-line">payment_strategy = CreditCardPayment("•••• 4242")</code>
+        <p id="explanation">The client creates one concrete strategy object. The other strategies remain available choices.</p>
+      </div>
     </section>
 
-    <section class="lower-grid">
-      <aside class="note panel"><p class="eyebrow">PATTERN SIGNAL</p><h2>What stays stable?</h2><p>Checkout does not ask which payment type it received. It calls the shared method on the object it already holds.</p><div class="signal"><span>same Checkout code</span><b>+</b><span>replaceable behavior</span></div></aside>
-      <details class="source panel"><summary>Original Python source <span>from <code>lld/patterns/01_strategy/strategy.py</code></span></summary><pre><code id="source-code"></code></pre></details>
-    </section>
-    <details class="caller-code panel"><summary>Caller demonstration snippet <span>credit card example with amount 42</span></summary><pre><code>payment_strategy = CreditCardPayment("•••• 4242")  # client chooses
-checkout = Checkout(payment_strategy)               # inject reference
-result = checkout.pay(42)                            # ask context to pay
-print(result)                                        # receive returned string</code></pre></details>
-    <footer>Illustrates object collaboration only. No payment is processed.</footer>
+    <details class="source panel"><summary>Original Python source <span>from <code>lld/patterns/01_strategy/strategy.py</code></span></summary><pre><code id="source-code"></code></pre></details>
+    <footer>Shows object collaboration only. No payment is processed.</footer>
   </main>
 </body>
 </html>
