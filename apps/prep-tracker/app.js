@@ -288,16 +288,12 @@ for (const grp of SPRINT_GROUPS) SPRINT_GROUP_BY_N[grp.g] = grp;
 function sid(s) { return SPRINT_PREFIX + s.slug; }
 function sprog(s) { return STATE[sid(s)] || { status: null, trigger: "" }; }
 function isSprintKey(k) { return k.indexOf(SPRINT_PREFIX) === 0; }
-/* A sprint problem is a FIRST SOLVE that happened to come from an interview
- * list, so its solution belongs in patterns/ like any other -- patterns/ is
- * indexed by pattern, not by where the problem came from. There used to be a
- * sprint/ staging directory here; it was never used once in 39 problems, and
- * deleting it (2026-08-25) removed the "move the file" step from the merge.
- *
- * If the problem has a catalog twin, borrow its category. Otherwise fall back
- * to the sprint group's folder name, which is close enough to pick by hand. */
+/* Re-solve known problems into dated reps, preserving canonical solutions.
+ * `review` also covers existing code whose catalog flag is stale. First
+ * attempts use the catalog category, or the group's folder as a fallback. */
 function sprintFilePath(s) {
   const twin = s.maps ? PROBLEM_BY_ID[s.maps] : null;
+  if (s.review || (twin && twin.s)) return `reps/${todayISO()}_${s.slug}.py`;
   const dir = twin ? twin.cat : SPRINT_GROUP_BY_N[s.g].dir;
   return `patterns/${dir}/${s.slug.replace(/-/g, "_")}.py`;
 }
@@ -762,7 +758,7 @@ function renderIntro() {
     introEl.innerHTML = introHTML(`AlgoMap roadmap · ${PROBLEMS.length} problems`, "All problems");
   } else if (VIEW === "sprint") {
     introEl.innerHTML = introHTML(
-      "One-off problem list", "Sprint",
+      "One-off problem list", escapeHTML(SPRINT_META.title || "Sprint"),
       SPRINT.length ? escapeHTML(SPRINT_META.format) : "A checklist for a specific interview. Empty between interviews."
     );
   } else {
@@ -1287,7 +1283,7 @@ function renderSprintList() {
     return (
       `<section class="group">` +
         `<div class="group__head day__head${complete}"><div class="group__label">` +
-          `<h2 class="group__name">Day ${grp.g} · ${escapeHTML(grp.label)}</h2>` +
+          `<h2 class="group__name">${escapeHTML(SPRINT_META.groupLabel || "Day")} ${grp.g} · ${escapeHTML(grp.label)}</h2>` +
           `<span class="group__count">${done}/${items.length}</span>` +
         `</div></div>` +
         `<ol class="rows">${items.map((s, i) => sprintRowHTML(s, i + 1)).join("")}</ol>` +
@@ -1313,6 +1309,8 @@ function sprintRowHTML(s, n) {
     meta = status;
   } else if (twin && twin.s) {
     meta = "already solved";
+  } else if (s.review) {
+    meta = "previous code exists";
   }
 
   const setTag = s.set ? `<span class="set-tag">set ${escapeHTML(s.set)}</span> ` : "";

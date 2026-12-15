@@ -44,7 +44,7 @@ function fakeServer(data) {
   return server;
 }
 
-async function loadApp(server) {
+async function loadApp(server, { emptySprint = false } = {}) {
   const els = {};
   const store = {};
   const ctx = vm.createContext({
@@ -63,7 +63,10 @@ async function loadApp(server) {
     },
   });
   for (const f of ["selection.js", "sprint.js", "app.js"]) {
-    vm.runInContext(fs.readFileSync(path.join(__dirname, f), "utf8"), ctx, { filename: f });
+    const source = emptySprint && f === "sprint.js"
+      ? "const SPRINT = []; const SPRINT_META = {}; const SPRINT_GROUPS = [];"
+      : fs.readFileSync(path.join(__dirname, f), "utf8");
+    vm.runInContext(source, ctx, { filename: f });
   }
   await settle();
   return { run: (code) => vm.runInContext(code, ctx), store };
@@ -187,7 +190,7 @@ test("correcting today's quick rep from box 5 keeps it quick: box 5, no rep slot
 
 
 test("an empty sprint hides its badge; New rows and scheduled All statuses get their classes", async () => {
-  const app = await loadApp(fakeServer(seed()));
+  const app = await loadApp(fakeServer(seed()), { emptySprint: true });
   app.run("render()");
   assert.strictEqual(app.run("SPRINT.length"), 0);
   assert.strictEqual(app.run("sprintBadge.hidden"), true);
@@ -195,4 +198,45 @@ test("an empty sprint hides its badge; New rows and scheduled All statuses get t
   assert.match(row(false), /class="row row--list row--new"/);
   assert.match(row(true), /class="row row--list"/);
   assert.match(row(true), /class="row__status is-scheduled"/);
+});
+
+test("the active sprint renders and every exercise maps to the correct catalog problem", async () => {
+  const app = await loadApp(fakeServer(seed()));
+  app.run('VIEW = "sprint"; render()');
+  assert.match(app.run("introEl.innerHTML"), /Nubank MX sprint/);
+  assert.match(app.run("listEl.innerHTML"), /Session 1/);
+  assert.strictEqual(app.run('SPRINT.filter(s => s.pri === "essential").length'), 10);
+  assert.strictEqual(app.run('SPRINT.filter(s => s.pri === "stretch").length'), 6);
+  assert.strictEqual(app.run("new Set(SPRINT.map(s => s.slug)).size === SPRINT.length"), true);
+  assert.strictEqual(app.run("SPRINT.every(s => PROBLEM_BY_ID[s.maps]?.title === s.title && SPRINT_GROUP_BY_N[s.g])"), true);
+  assert.strictEqual(app.run('SPRINT.every(s => s.url === "https://leetcode.com/problems/" + s.slug + "/")'), true);
+});
+
+test("sprint reviews use dated files and first attempts use canonical pattern paths", async () => {
+  const app = await loadApp(fakeServer(seed()));
+  const today = app.run("todayISO()");
+  const suggested = slug => app.run(`sprintFilePath(SPRINT.find(s => s.slug === ${JSON.stringify(slug)}))`);
+  assert.strictEqual(suggested("two-sum"), `reps/${today}_two-sum.py`, "existing code with a stale catalog flag");
+  assert.strictEqual(suggested("valid-anagram"), `reps/${today}_valid-anagram.py`);
+  assert.strictEqual(suggested("merge-intervals"), "patterns/arrays_and_strings/merge_intervals.py");
+  assert.strictEqual(app.run('sprintFilePath({g: 1, slug: "uncatalogued-problem"})'), "patterns/hashmaps_and_sets/uncatalogued_problem.py");
+});
+
+test("sprint status and notes persist without changing catalog grades or the daily window", async () => {
+  const server = fakeServer(seed());
+  const app = await loadApp(server);
+  const catalogBefore = app.run('JSON.stringify(Object.fromEntries(Object.entries(STATE).filter(([k]) => !isSprintKey(k))))');
+  const windowBefore = app.run("JSON.stringify(todayWindow())");
+  app.run('setSprintStatus("sprint#two-sum", "done")');
+  await settle();
+  app.run('STATE["sprint#two-sum"].trigger = "review note"; saveState({ immediate: true })');
+  await settle();
+  assert.deepStrictEqual(server.data["sprint#two-sum"], { status: "done", trigger: "review note" });
+  assert.strictEqual(app.run('JSON.stringify(Object.fromEntries(Object.entries(STATE).filter(([k]) => !isSprintKey(k))))'), catalogBefore);
+  assert.strictEqual(app.run("JSON.stringify(todayWindow())"), windowBefore);
+  const reloaded = await loadApp(server);
+  assert.strictEqual(reloaded.run('STATE["sprint#two-sum"].trigger'), "review note");
+  reloaded.run('setSprintStatus("sprint#two-sum", "done")');
+  await settle();
+  assert.strictEqual(server.data["sprint#two-sum"].status, null, "clicking again clears the status");
 });

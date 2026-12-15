@@ -138,9 +138,8 @@ practice plan, which lived in the tracker's **Sprint** tab for 9 days.
 -   On 2026-08-21 all 39 merged into the `PROBLEMS` catalog, so they now ride the normal review
     rotation. The catalog is **129 problems across 14 categories**, including two new ones:
     `greedy` (Greedy & Intervals) and `sorting`. Both sit in `TIERS` tier 3.
--   `apps/prep-tracker/sprint.js` is now an **empty, reusable shell**. When the next interview brings a
-    problem list, fill in its 3 documented constants and the Sprint tab wakes up. See
-    `apps/prep-tracker/README.md` §7.
+-   `apps/prep-tracker/sprint.js` was emptied after that assessment. It now holds the December
+    Nubank MX prep sprint. See `apps/prep-tracker/README.md` §7.
 
 **Test-day tactics, kept from the 2026-08 sprint** (the only part of `sprint/README.md` that was
 not already written down elsewhere; the folder was deleted 2026-08-25):
@@ -182,7 +181,26 @@ CI/CD, deploy, automation, AI tooling, and programming fundamentals. **So: ops a
 depth, not SRE depth.** That knowledge is what makes a design answer concrete instead of
 hand-wavy, and it is the part most fullstack engineers lack.
 
-### Current Focus: Grids
+### Active Interview Sprint: Nubank MX (2026-12-14)
+
+- The student is returning after about a month away from DSA and expects a CodeSignal invitation.
+  The working assumption is separate algorithm problems, possibly three, based on a previous bank
+  assessment. Nubank's format, duration, and deadline are not confirmed. A reported seven-day
+  invitation window is not the timed duration.
+- `apps/prep-tracker/sprint.js` contains 10 essential and 6 stretch exercises. The full practice
+  plan, pacing rehearsal, and conditional progressive implementation drill live in the tracker's
+  README section 7. This is a curated list, not a company question bank.
+- Temporarily prioritize this sprint within the existing study budget. Do not add the normal
+  review backlog on top. Saturday remains off. Session numbers are ordered chunks, not dates.
+- First exercise: Two Sum, blind, in `reps/2026-12-14_two-sum.py`. A blank stub is prepared;
+  no attempt or completion has been recorded. Follow PRACTICE.md's 35-minute full-rep cap.
+- The catalog has 61 solved flags but is incomplete as a record of practice: Two Sum and Move
+  Zeroes already have code. Grid and graph work also extends through October/November. Do not
+  assume the old grids TODO describes the latest session; inspect recent files when resuming.
+- Sprint reviews suggest dated `reps/` paths; first attempts suggest `patterns/` paths. Sprint
+  statuses remain separate from regular grades. Never mark work done without validation.
+
+### Roadmap Focus Before Sprint: Grids
 
 -   Learning grids as a bridge between backtracking and graphs
 -   Notes and exercises live in `patterns/grids/`

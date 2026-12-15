@@ -252,17 +252,86 @@ It is a **checklist with memory, not a second scheduler**:
 - **Reset all** deliberately *keeps* the sprint. Wiping Leitner state is recoverable; wiping a
   mid-flight sprint days before a real test is not.
 
-### It is currently empty
+### Active: Nubank MX, December 2026
 
-`sprint.js` holds three empty constants and a header that documents them. The tab renders a
-"No sprint loaded" panel until you fill them in.
+Loaded on December 14. The recruiter has not confirmed the format, duration, or deadline.
+The working assumption is separate algorithm problems, based on the student's previous bank
+assessment. This is a curated practice list, not a Nubank question bank.
+
+The catalog has 129 problems with 61 solved flags. Source files show additional practice beyond
+those flags, including Two Sum and Move Zeroes. Recent work includes Number of Islands and Course
+Schedule in October/November. A file's presence is evidence of practice, not proof of acceptance.
+Do not open old solutions before a blind attempt.
+
+**During this interview sprint, prioritize this queue in the usual study budget.** It temporarily
+replaces the normal new-problem order and evening learning blocks. Do not add the entire Today
+backlog on top. Saturday stays off. Sessions are ordered chunks, not seven consecutive days.
+Work through essentials first, even when a stretch problem appears in an earlier session.
+
+| Session | Essential exercises, in order | Stretch only after essentials |
+| --- | --- | --- |
+| 1 | Two Sum (Easy), Valid Anagram (Easy) | Group Anagrams (Medium) |
+| 2 | Merge Sorted Array (Easy) | Move Zeroes (Easy) |
+| 3 | Maximum Average Subarray I (Easy), Longest Substring Without Repeating Characters (Medium) | |
+| 4 | Valid Parentheses (Easy), Binary Search (Easy) | |
+| 5 | Product of Array Except Self (Medium), Spiral Matrix (Medium) | |
+| 6 | Merge Intervals (Medium, first attempt) | |
+| 7 | No extra essentials | Reverse Linked List (Easy), Maximum Depth of Binary Tree (Easy), Number of Islands (Medium), Top K Frequent Elements (Medium) |
+
+This emphasizes arrays, strings, dictionary/set lookup and counting, two pointers, windows,
+stacks, binary search, prefix products, matrix bounds, and built-in sorting of intervals.
+Trees, linked lists, graph traversal, and heaps are stretch coverage because they compete with
+refreshing the core. Defer advanced DP, backtracking, shortest paths, and hand-written sorting
+until the invitation gives a reason to change priorities.
+
+**Tonight:** Two Sum, blind, in `reps/2026-12-14_two-sum.py`. Aim for 15 minutes; the full-rep
+cap remains 35 minutes under `PRACTICE.md`. Submit on LeetCode, then mark Done or Stuck in Sprint.
+If there is time in the same study window, continue with Valid Anagram. Do not mark either done
+before validating it. Sprint status does not update the regular catalog grade.
+
+**After that:** spend about 45 minutes per study session, up to the existing 85-minute full-day
+budget when available. A first attempt has a 60-minute cap: at 20 minutes without an approach,
+ask for the pattern name; by 50–60 minutes, read, close, and reimplement from memory if needed.
+For reviews, use the 35-minute cap. A Stuck item is the next session's first retry, from memory.
+Record time, hints, failed submissions, and one useful edge case in the note.
+
+**Before the real assessment:** use CodeSignal's practice area to learn its editor and test
+runner. For a provisional 3-question, 60-minute rehearsal, use Valid Anagram, Binary Search,
+and Longest Substring Without Repeating Characters in one sitting. Allow 5 minutes to read,
+45 to solve in your chosen order, and 10 to test. These are repeats, so this measures execution
+and pacing, not readiness for unseen questions. Replace the format and timing once the invitation
+arrives. Check its expiration, actual timed duration, allowed languages, and rules before starting.
+The reported seven-day window is not yet a confirmed deadline or the timed test duration.
+
+**Only if the invitation confirms progressive levels:** replace that rehearsal with this original
+45-minute implementation drill. It is practice, not an alleged Nubank question:
+
+1. Build an in-memory account store: `create(account_id) -> bool`,
+   `deposit(account_id, amount) -> int | None`, and `transfer(source, target, amount) -> bool`.
+   Balances start at zero. IDs are strings; amounts are positive integer cents. Duplicate creates,
+   unknown IDs, nonpositive amounts, self-transfers, and insufficient funds fail without mutation.
+2. Add `top_outgoing(k) -> list[str]`: order accounts by total successfully transferred-out cents,
+   descending, with account ID ascending to break ties. Include zero-outgoing accounts if needed;
+   return up to k IDs, or an empty list when k is nonpositive. Deposits and failed transfers do not
+   count toward outgoing totals.
+3. Add `history(account_id) -> list[tuple[str, int]]`: return a copy of that account's successful
+   money operations in call order, using `deposit`, `transfer_out`, or `transfer_in` and positive
+   amounts. Unknown accounts return an empty list. Earlier methods must keep passing their tests.
+
+Write tests and implementation yourself. Start with duplicate creation, unknown IDs, failure
+without partial mutation, equal ranking totals, and preserving earlier behavior after extensions.
+
+Format references: CodeSignal's [GCA structure](https://support.codesignal.com/hc/en-us/articles/360040370853-What-should-I-expect-when-I-take-the-General-Coding-Assessment-GCA-and-how-is-it-structured)
+describes 4 questions in 70 minutes; its [ICA rules](https://support.codesignal.com/hc/en-us/articles/19116922232983-What-are-the-Industry-Coding-Assessment-ICA-rules)
+describe one project with 4 progressive levels and up to 90 minutes. Neither establishes the
+format of this Nubank invitation.
 
 ### Loading the next sprint
 
 Edit `apps/prep-tracker/sprint.js` and reload. Nothing else changes.
 
-1. `SPRINT_META` — `{ format, order }`. Free text for the header strip, e.g.
-   `"70 minutes · 4 problems · no pausing"`.
+1. `SPRINT_META` — `{ format, order }`. Free text for the header strip. Optional `title` names
+   the interview and `groupLabel` replaces the default "Day" heading with, for example, "Session".
 2. `SPRINT_GROUPS` — one row per chunk: `{ g: 1, dir: "arrays", label: "Arrays (1D) Foundations" }`.
    `g` orders the groups and renders as the day number. `dir` names the group's topic and is
    used to guess a `patterns/` folder when a problem has no catalog twin.
@@ -276,15 +345,17 @@ Edit `apps/prep-tracker/sprint.js` and reload. Nothing else changes.
 
 `slug` must be the LeetCode slug — the URL is derived from it. `maps` points at a `PROBLEMS`
 entry when the catalog already has the same problem; it drives the ✓ marker and makes the merge
-mechanical.
+mechanical. Optional `review: true` sends a reattempt to `reps/` when existing code has a stale
+catalog flag. It does not mark the catalog solved or alter progress.
 
 **Be honest with `pri`.** A list that does not fit is the normal case, and the tag is what you cut:
-`essential` = do it, `stretch` = if the day runs short, `optional` = reference only. Skipping an
+`essential` = do it, `stretch` = if time remains, `optional` = reference only. Skipping an
 optional is the plan working.
 
-Solutions go in `patterns/<category>/<problem>.py` — the same place as any other first solve.
-There is no staging directory: `patterns/` is indexed by *pattern*, not by which interview sent
-you there. Each row's panel prints the suggested path.
+First attempts go in `patterns/<category>/<problem>.py`. Reviews of solved catalog problems,
+or rows with `review: true`, go in `reps/YYYY-MM-DD_problem-slug.py` using the browser's local
+date. Each row prints the suggested path. Never overwrite an earlier attempt; add a suffix if
+you repeat the same problem on the same date.
 
 ### Merging a finished sprint back in
 
