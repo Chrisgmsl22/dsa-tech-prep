@@ -357,6 +357,14 @@
     "last": "2026-09-22",
     "trigger": "Sliding window, track current smallest, and shrink inside while loop"
   },
+  "sprint#two-sum": {
+    "attempts": 0,
+    "box": 0,
+    "due": null,
+    "last": null,
+    "status": "done",
+    "trigger": "Traverse through array, find candidate by using what you already have, store num + index"
+  },
   "stacks#1": {
     "attempts": 1,
     "box": 4,

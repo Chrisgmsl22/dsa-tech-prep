@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nubank MX · Industry Coding Practice</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f7f5ef; color: #242722; font: 17px/1.65 system-ui, sans-serif; }
+    main { max-width: 880px; margin: auto; padding: 32px 24px 72px; }
+    a { color: #25533c; } h1,h2,h3 { line-height: 1.25; } h1 { font-size: 2rem; }
+    h2 { margin-top: 44px; } .meta { color: #596157; } section { scroll-margin-top: 20px; }
+    code { font-size: .9em; overflow-wrap: anywhere; }
+    pre { background: #eae8df; padding: 16px; overflow: auto; }
+    table { width: 100%; border-collapse: collapse; } th,td { border-bottom: 1px solid #d6d6cb; padding: 10px; text-align: left; }
+    details { background: #fffdf7; border: 1px solid #d6d6cb; padding: 16px; margin: 14px 0; }
+    summary { cursor: pointer; font-weight: 600; } .note { padding: 16px; border-left: 4px solid #476850; background: #eeeee4; }
+    @media (max-width: 540px) { main { padding: 20px 16px 48px; } body { font-size: 16px; } th,td { padding: 7px; } }
+  </style>
+</head>
+<body><main>
+  <a href="../index.html">Back to Prep Tracker</a>
+  <p class="meta">Nubank MX · preparation updated December 16, 2026 · Mexico City time</p>
+  <h1>Industry Coding Assessment practice</h1>
+  <p><a href="ica-visual-plan.html">Visual plan: tonight’s 15-minute refresh, four example levels, and the remaining week</a></p>
+  <p>The invitation names the Industry Coding Assessment and gives a 90-minute duration.
+    CodeSignal describes one project with four progressive levels. Earlier behavior must keep working as requirements grow.</p>
+  <p class="note">These are original training exercises. They are not Nubank questions or predictions of the task's domain.
+    Use Python. During practice, write your own implementation and tests. For the real assessment,
+    follow the invitation's requirement to work individually without AI or external tools.</p>
+  <table>
+    <thead><tr><th>Date</th><th>Time</th><th>Deliverable</th></tr></thead>
+    <tbody>
+      <tr><td>Wed Dec 16</td><td>15 min</td><td>Five small fundamentals steps in the visual plan</td></tr>
+      <tr><td>Thu Dec 17</td><td>75 min</td><td>15 min Maximum Average Subarray I, then 60 min ranking and transfers</td></tr>
+      <tr><td>Fri Dec 18</td><td>15 min</td><td>Sorting drill with tie cases</td></tr>
+      <tr><td>Sat Dec 19</td><td>15 min</td><td>Regression tests for failed operations</td></tr>
+      <tr><td>Sun Dec 20</td><td>90 min</td><td>Unassisted mock, new domain</td></tr>
+      <tr><td>Mon Dec 21</td><td>45–60 min</td><td>Repair one gap and practice in CodeSignal</td></tr>
+      <tr><td>Tue Dec 22</td><td>10–15 min + test</td><td>Short warm-up; 90-minute assessment in the evening</td></tr>
+    </tbody>
+  </table>
+  <p>These sessions replace the regular review queue this week. Friday and Saturday are deliberately small.
+    If either is missed, omit that drill. Do not move it onto Sunday or Monday.</p>
+  <p><strong>Deadline:</strong> the email states December 23 at 9:32 a.m. PST, which is 11:32 a.m. in Mexico City.
+    Tuesday evening leaves an overnight buffer. Reserve a quiet two-hour window for setup and the 90-minute test.</p>
+
+  <section id="accounts-1">
+    <h2>Wednesday: 15-minute fundamentals refresh</h2>
+    <p>Only 15 minutes remain tonight. Use the five three-minute steps in the
+      <a href="ica-visual-plan.html">visual plan</a>: data structures, class state, method contracts,
+      filtering/sorting, and simple tests. Explain or write the requested small examples, then stop.</p>
+    <p>Account implementation starts Thursday in <code>fundamentals/industry_coding/accounts.py</code>.
+      Use the brief below when that block starts. Finish level 1 before extending it; ranking and
+      transfers are targets only if time remains. Do not add today's deferred work on top.</p>
+    <p>All account IDs are strings. Empty IDs are invalid; other strings are valid. All amounts are integer cents.
+      Inputs follow these types, so runtime type validation is outside this exercise.</p>
+    <ul>
+      <li><code>create(account_id) -&gt; bool</code>: create an account at balance zero. Return false for an empty or duplicate ID.</li>
+      <li><code>deposit(account_id, amount) -&gt; int | None</code>: return the new balance. Return None for an unknown account or amount at most zero.</li>
+      <li><code>balance(account_id) -&gt; int | None</code>: return the balance, or None for an unknown account.</li>
+    </ul>
+    <p>Every failed operation leaves all state unchanged. Separate account-store instances must be independent.</p>
+    <pre>create("ana")           → True
+create("ana")           → False
+balance("ana")          → 0
+deposit("ana", 120)     → 120
+deposit("ana", -20)     → None
+balance("ana")          → 120
+deposit("missing", 10)  → None
+balance("missing")      → None</pre>
+    <p>Write tests in <code>fundamentals/industry_coding/test_accounts.py</code>.
+      End with the number of passing tests and the first requirement you found unclear. Use Thursday’s 60-minute implementation window. Finish level 1 first and attempt fewer extensions if needed.</p>
+  </section>
+
+  <section id="accounts-2">
+    <h2>Thursday: a short review, then extend the same account store</h2>
+    <p>Use 15 minutes for a blind review of <a href="https://leetcode.com/problems/maximum-average-subarray-i/">Maximum Average Subarray I</a>.
+      Then use 60 minutes for the account exercise. Start with account level 1 if it is not implemented yet;
+      ranking and transfers are targets, not a requirement to exceed the time cap.</p>
+    <p>Run any existing account tests first. Add one level at a time. Record when each level passes.
+      Aim for 25 minutes on ranking, 25 on transfers, and 10 for regression checks.
+      Before changing code, write which method contracts must stay the same. If the new requirement reveals duplicated
+      logic or unsuitable storage, make one focused refactor, rerun the earlier tests, then add the behavior.
+      Do not rewrite passing code just to demonstrate a design pattern.</p>
+    <details>
+      <summary>Level 2: ranking</summary>
+      <p>Add <code>top_deposits(k) -&gt; list[str]</code>. Rank accounts by the total amount successfully deposited,
+        descending. Break ties by account ID ascending, using Python's ordinary string order.
+        Include accounts with zero deposits if there are still positions. Return at most k IDs; k at most zero returns an empty list.</p>
+      <p>Failed deposits do not count. If Ana and Ben each received 100 cents, Ana comes first.
+        Transfer receipts added in level 3 must not count as deposits.</p>
+    </details>
+    <details>
+      <summary>Level 3: transfers</summary>
+      <p>Add <code>transfer(source, target, amount) -&gt; bool</code>. Both accounts must exist and differ;
+        the amount must be positive and the source must have enough funds. A successful transfer updates both balances.
+        A failed transfer changes neither balance nor ranking totals. Transferring the exact remaining balance is valid.</p>
+      <p>Check unknown source, unknown target, self-transfer, zero, negative amounts, insufficient funds,
+        and exact-balance transfers. Re-run all earlier tests.</p>
+    </details>
+  </section>
+
+  <section id="thursday">
+    <h2>Optional extensions: history or a new domain</h2>
+    <p>These are spare material, not additional scheduled work. Only use one if the core exercises finish early or the mock reveals a related gap.</p>
+    <details>
+      <summary>Account level 4: history, 25 minutes</summary>
+      <p>Add <code>history(account_id) -&gt; list[tuple[str, int]]</code> in operation-call order.
+        Record successful deposits as <code>("deposit", amount)</code>. A successful transfer records
+        <code>("transfer_out", amount)</code> for the source and <code>("transfer_in", amount)</code> for the target.
+        Amounts are positive. Account creation and failed operations add no entries.</p>
+      <p>Unknown accounts return an empty list. Return a copy so changing the returned list does not change stored history.
+        Keep all earlier methods working.</p>
+    </details>
+    <details>
+      <summary>Task queue variation, 35–50 minutes</summary>
+      <p>Start a new <code>task_queue.py</code>. This checks whether you can apply the same skills to new requirements.</p>
+      <ul>
+        <li><code>add(job_id, priority) -&gt; bool</code>: IDs are nonempty strings; priorities are integers, including negatives.
+          New jobs start pending. Duplicate IDs fail, including IDs of finished or cancelled jobs.</li>
+        <li><code>finish(job_id) -&gt; bool</code> and <code>cancel(job_id) -&gt; bool</code>: succeed only for a pending job.
+          Finished and cancelled jobs cannot change state again. Unknown IDs fail without mutation.</li>
+        <li><code>pending(limit) -&gt; list[str]</code>: pending jobs ordered by priority descending, then ID ascending.
+          Return at most limit IDs; limit at most zero returns an empty list.</li>
+      </ul>
+      <p>Write and validate the state-changing methods before adding pending-job ranking. No concurrency or scheduling is required.</p>
+    </details>
+  </section>
+
+  <section id="friday">
+    <h2>Friday: sorting drill, 15 minutes</h2>
+    <p>Write <code>rank(records, k)</code>, where records is a list of unique <code>(name, score)</code> pairs.
+      Scores may be negative. Return up to k names, by score descending and then name ascending.
+      Do not mutate the input. Return an empty list if k is at most zero.</p>
+    <pre>rank([("zoe", 10), ("ana", 10), ("ben", 4)], 2) → ["ana", "zoe"]
+rank([], 3) → []</pre>
+    <p>Test a tie, a negative score, and k larger than the number of records. Stop at 15 minutes.</p>
+  </section>
+
+  <section id="saturday">
+    <h2>Saturday: regression tests, 15 minutes</h2>
+    <p>Use the account implementation you already wrote. Add three tests:</p>
+    <ol>
+      <li>A transfer to a missing target leaves balances and deposit-ranking totals unchanged.</li>
+      <li>A transfer of the exact balance succeeds, leaving the source at zero.</li>
+      <li>Creating and changing a second account-store instance does not affect the first instance.</li>
+    </ol>
+    <p>Run your tests. Note one failure to revisit; stop when the 15-minute window ends.</p>
+  </section>
+
+  <section id="mock">
+    <h2>Sunday: 90-minute file-store mock</h2>
+    <p>Do not read these levels before Sunday. Start with a blank <code>file_store_mock.py</code>.
+      Use only the brief and your own tests, without hints, old code, autocomplete assistance, or solutions.
+      Reveal the next level only once your tests for the current level pass.</p>
+    <p>Suggested checkpoints: level 1 by minute 15, level 2 by minute 35, level 3 by minute 65;
+      use the remaining time for level 4 and regression checks. These are practice targets, not CodeSignal scoring rules.
+      Stop at 90 minutes and record the highest validated level, elapsed times, and failing cases.</p>
+    <p>All names are nonempty strings, sizes are positive integers, quotas are nonnegative integers, and k is an integer.
+      Inputs meet these type and value rules unless a method explicitly describes a failure.
+      Names use ordinary case-sensitive Python string comparisons. Every failure must leave all state unchanged.</p>
+    <details>
+      <summary>Mock level 1: file operations</summary>
+      <ul>
+        <li><code>add(name, size) -&gt; bool</code>: add a file; duplicate names return false.</li>
+        <li><code>size(name) -&gt; int | None</code>: return the size, or None if absent.</li>
+        <li><code>delete(name) -&gt; int | None</code>: remove the file and return its former size, or None if absent.</li>
+      </ul>
+      <pre>add("/a", 20) → True
+add("/a", 99) → False
+size("/a") → 20
+delete("/a") → 20
+size("/a") → None</pre>
+    </details>
+    <details>
+      <summary>Mock level 2: filtering and ordering</summary>
+      <p>Add <code>largest(prefix, k) -&gt; list[tuple[str, int]]</code>.
+        Select files whose names start with prefix, sort by size descending and then full name ascending,
+        and return at most k pairs. An empty prefix matches every file; k at most zero returns an empty list.
+        This method must not modify the store.</p>
+      <pre>Given /a=20, /b=20, /dir/c=5:
+largest("/", 2) → [("/a", 20), ("/b", 20)]
+largest("/dir/", 3) → [("/dir/c", 5)]</pre>
+    </details>
+    <details>
+      <summary>Mock level 3: owners and quotas</summary>
+      <p>The store has a built-in user <code>admin</code> with unlimited capacity.
+        Existing files belong to admin. Extend the existing add method to
+        <code>add(name, size, owner="admin") -&gt; bool</code>, so old two-argument calls keep working.</p>
+      <ul>
+        <li><code>create_user(user_id, quota) -&gt; bool</code>: create a user; duplicate IDs, including admin, fail.</li>
+        <li>Adding a file fails if the owner does not exist or its total stored size would exceed its quota.
+          Names are unique across all owners. Using the exact quota is valid.</li>
+        <li><code>usage(user_id) -&gt; tuple[int, int | None] | None</code>: return (bytes used, quota), or None for an unknown user.
+          Admin's quota is None, meaning unlimited. Its used bytes are still counted.</li>
+        <li>Deleting a file releases its owner's used space. Earlier size and largest queries keep working.</li>
+      </ul>
+      <pre>create_user("ana", 10) → True
+add("/x", 10, "ana") → True
+add("/y", 1, "ana") → False
+usage("ana") → (10, 10)
+delete("/x") → 10
+usage("ana") → (0, 10)</pre>
+    </details>
+    <details>
+      <summary>Mock level 4: merge users</summary>
+      <p>Add <code>merge(target, source) -&gt; bool</code>. The two IDs must be distinct, existing, non-admin users.
+        Move source's files to target without renaming them. Target receives the sum of both users' quotas.
+        Remove source from the user registry. All existing files, sizes, and ordering remain unchanged.</p>
+      <p>Target's used bytes become the sum of both users' used bytes. A later add for source fails until source is
+        created again. Invalid merges change nothing. A deleted source ID can be reused with create_user.
+        Test usage, deletion, ranking, and old two-argument add calls after merging.</p>
+    </details>
+    <p>Do not treat completion of this custom mock as a hiring prediction. The useful result is identifying which
+      behavior you cannot yet implement and validate under time pressure.</p>
+  </section>
+
+  <section id="monday">
+    <h2>Monday: close one gap, 45–60 minutes</h2>
+    <p>Spend 30–40 minutes on the mock's biggest observed gap. First explain why it failed, then reproduce it
+      with a small test and make the fix. Re-run earlier-level tests. Record the cause and the successful check
+      in <code>mock_review.md</code>. If the mock passed, reimplement your slowest method from memory.</p>
+    <p>Use the last 15–20 minutes in CodeSignal's practice experience linked from the invitation.
+      Confirm the Python version, method signatures, how to run individual tests, and how level changes are displayed.
+      Use the practice area, not the actual assessment start control. No second full mock is scheduled.</p>
+  </section>
+
+  <section id="tuesday">
+    <h2>Tuesday: short warm-up, then the assessment</h2>
+    <p>Spend 10–15 minutes on a small dictionary update and sorting tie case from your own practice.
+      Stop there. Reserve a quiet two-hour evening block for setup plus the 90-minute assessment.</p>
+    <p>Read each level's contract, implement the required behavior, and run tests before extending it.
+      Keep validated earlier behavior intact. Follow Nubank's language list, proctoring instructions,
+      and rule against AI and external tools during the test.</p>
+  </section>
+  <p class="meta">Format reference:
+    <a href="https://support.codesignal.com/hc/en-us/articles/19116922232983-What-are-the-Industry-Coding-Assessment-ICA-rules">CodeSignal ICA structure and rules</a>.
+    The actual invitation's instructions govern your assessment.</p>
+</main></body>
+</html>

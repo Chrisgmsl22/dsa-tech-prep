@@ -292,6 +292,7 @@ function isSprintKey(k) { return k.indexOf(SPRINT_PREFIX) === 0; }
  * `review` also covers existing code whose catalog flag is stale. First
  * attempts use the catalog category, or the group's folder as a fallback. */
 function sprintFilePath(s) {
+  if (s.file) return s.file;
   const twin = s.maps ? PROBLEM_BY_ID[s.maps] : null;
   if (s.review || (twin && twin.s)) return `reps/${todayISO()}_${s.slug}.py`;
   const dir = twin ? twin.cat : SPRINT_GROUP_BY_N[s.g].dir;
@@ -1345,7 +1346,7 @@ function sprintPanelHTML(s, st) {
     `<span class="panel-label">MARK IT — NO BOX, NO DUE DATE, NOTHING ENTERS YOUR REVIEW QUEUE</span>` +
     `<div class="grades">${buttons}</div>` +
     noteHTML(sid(s), "Trigger sentence — what tips you off to the pattern?", st.trigger, false) +
-    `<a class="lc-link" href="${s.url}" target="_blank" rel="noopener">Open on LeetCode ↗</a>` +
+    `<a class="lc-link" href="${escapeHTML(s.url)}" target="_blank" rel="noopener">${escapeHTML(s.linkLabel || "Open on LeetCode")} ↗</a>` +
     `<span class="file-note">Put your solution in ${escapeHTML(sprintFilePath(s))}</span>` +
     twinLine
   );

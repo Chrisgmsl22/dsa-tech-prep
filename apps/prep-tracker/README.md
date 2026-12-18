@@ -252,79 +252,78 @@ It is a **checklist with memory, not a second scheduler**:
 - **Reset all** deliberately *keeps* the sprint. Wiping Leitner state is recoverable; wiping a
   mid-flight sprint days before a real test is not.
 
-### Active: Nubank MX, December 2026
+### Active: Nubank MX Industry Coding Assessment, December 2026
 
-Loaded on December 14. The recruiter has not confirmed the format, duration, or deadline.
-The working assumption is separate algorithm problems, based on the student's previous bank
-assessment. This is a curated practice list, not a Nubank question bank.
+**Confirmed December 15 from the invitation:** Industry Coding Assessment (ICA), 90 minutes,
+proctored. Python is allowed. Nubank requires individual work without AI or external tools during
+this assessment. CodeSignal's [ICA documentation](https://support.codesignal.com/hc/en-us/articles/19116922232983-What-are-the-Industry-Coding-Assessment-ICA-rules)
+describes one project with four progressive levels, each extending the previous behavior.
+This replaces the earlier assumption of separate algorithm problems.
 
-The catalog has 129 problems with 61 solved flags. Source files show additional practice beyond
-those flags, including Two Sum and Move Zeroes. Recent work includes Number of Islands and Course
-Schedule in October/November. A file's presence is evidence of practice, not proof of acceptance.
-Do not open old solutions before a blind attempt.
+**Planned test:** Tuesday, December 22 evening, Mexico City time. Reserve two hours for setup
+and the 90-minute test. The CodeSignal email gives December 23, 9:32 a.m. PST as the expiration,
+which is December 23, 11:32 a.m. in Mexico City. The seven-day availability window is separate
+from the timed test. No actual assessment has been opened or started by the assistant.
 
-**During this interview sprint, prioritize this queue in the usual study budget.** It temporarily
-replaces the normal new-problem order and evening learning blocks. Do not add the entire Today
-backlog on top. Saturday stays off. Sessions are ordered chunks, not seven consecutive days.
-Work through essentials first, even when a stretch problem appears in an earlier session.
+The preparation now focuses on dictionaries, lists, sorting with tie-breakers, state changes,
+validation, and regression tests. Regression tests check that earlier behavior still works after
+a change. Do not spend this week learning advanced DP, graphs, or hand-written sorting.
 
-| Session | Essential exercises, in order | Stretch only after essentials |
+The [practice brief](practice/ica.html) contains original exercises with explicit contracts,
+examples, and collapsible levels. It is served by the tracker at `/practice/ica.html`.
+These exercises are not actual Nubank questions or predictions of the domain.
+
+### Remaining plan, revised December 16
+
+The recruiter describes advanced coding, refactoring, maintaining codebases, and software design.
+Together with the named ICA invitation, this supports the progressive implementation focus.
+The supplied `Industry_Coding_Skills_Evaluation_Framework.pdf` describes broader skill categories
+and gives an evolving parcel-routing example on pages 8–11. Its broad skill tables are not a
+checklist of technologies or design patterns that every assessment will require. The CodeSignal AI
+assistant's study advice is guidance, not an official task specification.
+
+**Current state:** the local account-store file is still a blank scaffold and no local account tests
+exist yet. Do not presume Tuesday's practice was completed. Start from today's block; there is no
+catch-up quota. The existing Two Sum completion stays recorded.
+
+| Date (CDMX) | Budget | Work and output |
 | --- | --- | --- |
-| 1 | Two Sum (Easy), Valid Anagram (Easy) | Group Anagrams (Medium) |
-| 2 | Merge Sorted Array (Easy) | Move Zeroes (Easy) |
-| 3 | Maximum Average Subarray I (Easy), Longest Substring Without Repeating Characters (Medium) | |
-| 4 | Valid Parentheses (Easy), Binary Search (Easy) | |
-| 5 | Product of Array Except Self (Medium), Spiral Matrix (Medium) | |
-| 6 | Merge Intervals (Medium, first attempt) | |
-| 7 | No extra essentials | Reverse Linked List (Easy), Maximum Depth of Binary Tree (Easy), Number of Islands (Medium), Top K Frequent Elements (Medium) |
+| Wed Dec 16 | 15 min | Five three-minute fundamentals steps in the visual plan |
+| Thu Dec 17 | 75 min | 15 min Maximum Average Subarray I; 60 min ranking, transfers, and regression checks |
+| Fri Dec 18 | 15 min | Sorting with ties, empty input, k out of range |
+| Sat Dec 19 | 15 min | Tests for failure without mutation, exact balances, and independent instances |
+| Sun Dec 20 | 90 min | Blank-file mock in a new domain; reveal levels in order |
+| Mon Dec 21 | 45–60 min | Fix one observed mock gap; 15–20 min in CodeSignal practice |
+| Tue Dec 22 | 10–15 min + test | Brief warm-up; assessment in the evening |
 
-This emphasizes arrays, strings, dictionary/set lookup and counting, two pointers, windows,
-stacks, binary search, prefix products, matrix bounds, and built-in sorting of intervals.
-Trees, linked lists, graph traversal, and heaps are stretch coverage because they compete with
-refreshing the core. Defer advanced DP, backtracking, shortest paths, and hand-written sorting
-until the invitation gives a reason to change priorities.
+This is about 4.5–5 hours of preparation, plus the assessment. LeetCode has Thursday’s 15-minute
+slot and Friday’s fundamentals drill; the main practice is implementation. Keep these inside the
+budget. The remaining algorithm list is optional reference, not another queue to finish.
 
-**Tonight:** Two Sum, blind, in `reps/2026-12-14_two-sum.py`. Aim for 15 minutes; the full-rep
-cap remains 35 minutes under `PRACTICE.md`. Submit on LeetCode, then mark Done or Stuck in Sprint.
-If there is time in the same study window, continue with Valid Anagram. Do not mark either done
-before validating it. Sprint status does not update the regular catalog grade.
+**Refresh:** instance attributes and methods, `self`, dictionaries, sets, lists, return values,
+`None` versus zero, sorting keys, and small tests. Know the rough cost of lookup, traversal,
+and sorting. Use a simple class and helper functions when duplication appears. Do not allocate a
+study day to Strategy, Factory, Builder, or Decorator; no evidence establishes these as required.
+Use an abstraction only when the current requirement benefits from it. System design, frameworks,
+HTTP servers, databases, and infrastructure are outside these practice exercises.
 
-**After that:** spend about 45 minutes per study session, up to the existing 85-minute full-day
-budget when available. A first attempt has a 60-minute cap: at 20 minutes without an approach,
-ask for the pattern name; by 50–60 minutes, read, close, and reimplement from memory if needed.
-For reviews, use the 35-minute cap. A Stuck item is the next session's first retry, from memory.
-Record time, hints, failed submissions, and one useful edge case in the note.
+**Practice loop:** read the level; write down inputs, outputs, ordering, and failure behavior;
+implement the smallest complete version; check examples and edge cases; reveal the next level;
+identify which earlier contracts must stay unchanged; make a focused refactor if needed; rerun
+earlier tests. A refactor changes code organization while preserving its behavior.
 
-**Before the real assessment:** use CodeSignal's practice area to learn its editor and test
-runner. For a provisional 3-question, 60-minute rehearsal, use Valid Anagram, Binary Search,
-and Longest Substring Without Repeating Characters in one sitting. Allow 5 minutes to read,
-45 to solve in your chosen order, and 10 to test. These are repeats, so this measures execution
-and pacing, not readiness for unseen questions. Replace the format and timing once the invitation
-arrives. Check its expiration, actual timed duration, allowed languages, and rules before starting.
-The reported seven-day window is not yet a confirmed deadline or the timed test duration.
+**Tonight, 15 minutes only:** use [the visual plan](practice/ica-visual-plan.html), five steps
+of three minutes each. It also illustrates four training levels and the remaining schedule.
+Start account level 1 on Thursday, before ranking and transfers; cover fewer extensions if needed. No failed session creates extra hours. Friday/Saturday drills may be omitted if needed.
 
-**Only if the invitation confirms progressive levels:** replace that rehearsal with this original
-45-minute implementation drill. It is practice, not an alleged Nubank question:
+Account history and the task-queue variation are now optional extensions. The Sunday mock still
+uses four levels in a different domain. Do not read it beforehand. Mark the mock session complete
+with the highest validated level in its note; this does not imply that every level passed.
+Monday fixes one observed gap instead of adding a second mock or a new topic.
 
-1. Build an in-memory account store: `create(account_id) -> bool`,
-   `deposit(account_id, amount) -> int | None`, and `transfer(source, target, amount) -> bool`.
-   Balances start at zero. IDs are strings; amounts are positive integer cents. Duplicate creates,
-   unknown IDs, nonpositive amounts, self-transfers, and insufficient funds fail without mutation.
-2. Add `top_outgoing(k) -> list[str]`: order accounts by total successfully transferred-out cents,
-   descending, with account ID ascending to break ties. Include zero-outgoing accounts if needed;
-   return up to k IDs, or an empty list when k is nonpositive. Deposits and failed transfers do not
-   count toward outgoing totals.
-3. Add `history(account_id) -> list[tuple[str, int]]`: return a copy of that account's successful
-   money operations in call order, using `deposit`, `transfer_out`, or `transfer_in` and positive
-   amounts. Unknown accounts return an empty list. Earlier methods must keep passing their tests.
-
-Write tests and implementation yourself. Start with duplicate creation, unknown IDs, failure
-without partial mutation, equal ranking totals, and preserving earlier behavior after extensions.
-
-Format references: CodeSignal's [GCA structure](https://support.codesignal.com/hc/en-us/articles/360040370853-What-should-I-expect-when-I-take-the-General-Coding-Assessment-GCA-and-how-is-it-structured)
-describes 4 questions in 70 minutes; its [ICA rules](https://support.codesignal.com/hc/en-us/articles/19116922232983-What-are-the-Industry-Coding-Assessment-ICA-rules)
-describe one project with 4 progressive levels and up to 90 minutes. Neither establishes the
-format of this Nubank invitation.
+The Sprint tab has seven dated preparation blocks and an optional-reference group. The former
+16 algorithms and the optional extension retain their original IDs, preserving statuses and notes.
+Local briefs link directly from the rows. Sprint completion does not change regular catalog grades.
 
 ### Loading the next sprint
 
@@ -343,16 +342,17 @@ Edit `apps/prep-tracker/sprint.js` and reload. Nothing else changes.
   maps: "arrays_and_strings#11" }   // optional: existing catalog twin
 ```
 
-`slug` must be the LeetCode slug — the URL is derived from it. `maps` points at a `PROBLEMS`
-entry when the catalog already has the same problem; it drives the ✓ marker and makes the merge
-mechanical. Optional `review: true` sends a reattempt to `reps/` when existing code has a stale
+`slug` is a stable ID used in the saved progress key. Without an explicit `url`, it must be a
+LeetCode slug and the URL is derived from it. `maps` points at a matching `PROBLEMS` entry when
+one exists. Original practice tasks can specify `url`, `linkLabel`, and `file` instead. Optional `review: true` sends a reattempt to `reps/` when existing code has a stale
 catalog flag. It does not mark the catalog solved or alter progress.
 
 **Be honest with `pri`.** A list that does not fit is the normal case, and the tag is what you cut:
 `essential` = do it, `stretch` = if time remains, `optional` = reference only. Skipping an
 optional is the plan working.
 
-First attempts go in `patterns/<category>/<problem>.py`. Reviews of solved catalog problems,
+An explicit `file` takes precedence for original practice tasks. Otherwise first attempts go in
+`patterns/<category>/<problem>.py`. Reviews of solved catalog problems,
 or rows with `review: true`, go in `reps/YYYY-MM-DD_problem-slug.py` using the browser's local
 date. Each row prints the suggested path. Never overwrite an earlier attempt; add a suffix if
 you repeat the same problem on the same date.
@@ -361,7 +361,8 @@ you repeat the same problem on the same date.
 
 Once the test is done, fold the keepers into the catalog so they join the review rotation. For each:
 
-1. **Run the solution first** — only mark a problem solved if it actually passes. The file is
+1. Original implementation tasks stay in `fundamentals/industry_coding/`; do not merge them into
+   the LeetCode catalog. For algorithm problems, **run the solution first** — only mark a problem solved if it actually passes. The file is
    already in `patterns/`, so there is nothing to move.
 2. If it has a `maps` twin, flip that `PROBLEMS` entry to `s: true` and set its `f` path.
    Otherwise add a new `PROBLEMS` entry with the next free `n` for its category.

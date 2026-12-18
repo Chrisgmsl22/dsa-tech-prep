@@ -181,24 +181,33 @@ CI/CD, deploy, automation, AI tooling, and programming fundamentals. **So: ops a
 depth, not SRE depth.** That knowledge is what makes a design answer concrete instead of
 hand-wavy, and it is the part most fullstack engineers lack.
 
-### Active Interview Sprint: Nubank MX (2026-12-14)
+### Active Interview Sprint: Nubank MX ICA (updated 2026-12-16)
 
-- The student is returning after about a month away from DSA and expects a CodeSignal invitation.
-  The working assumption is separate algorithm problems, possibly three, based on a previous bank
-  assessment. Nubank's format, duration, and deadline are not confirmed. A reported seven-day
-  invitation window is not the timed duration.
-- `apps/prep-tracker/sprint.js` contains 10 essential and 6 stretch exercises. The full practice
-  plan, pacing rehearsal, and conditional progressive implementation drill live in the tracker's
-  README section 7. This is a curated list, not a company question bank.
-- Temporarily prioritize this sprint within the existing study budget. Do not add the normal
-  review backlog on top. Saturday remains off. Session numbers are ordered chunks, not dates.
-- First exercise: Two Sum, blind, in `reps/2026-12-14_two-sum.py`. A blank stub is prepared;
-  no attempt or completion has been recorded. Follow PRACTICE.md's 35-minute full-rep cap.
-- The catalog has 61 solved flags but is incomplete as a record of practice: Two Sum and Move
-  Zeroes already have code. Grid and graph work also extends through October/November. Do not
-  assume the old grids TODO describes the latest session; inspect recent files when resuming.
-- Sprint reviews suggest dated `reps/` paths; first attempts suggest `patterns/` paths. Sprint
-  statuses remain separate from regular grades. Never mark work done without validation.
+- The invitation confirms a proctored 90-minute ICA. CodeSignal describes one project with four
+  progressive levels. The recruiter also names refactoring, maintenance, and software design.
+  Prepare primarily for incremental implementation; exact content remains unknown. Python is allowed.
+- Planned test: Tuesday December 22 evening, CDMX. Expiration: December 23, 9:32 a.m. PST,
+  equivalent to 11:32 a.m. CDMX. Follow the actual assessment's rule against AI/external tools.
+- PDF reviewed: `Industry_Coding_Skills_Evaluation_Framework.pdf`, supplied by the student.
+  It maps broad skills and illustrates an evolving parcel-routing example. Do not convert its
+  broad tables, or CodeSignal AI advice, into a mandatory design-pattern curriculum.
+- As of this review the local account scaffold is unimplemented and no local tests exist. Do not
+  assume Tuesday practice was completed. Start from the current day without a catch-up quota.
+- Wed Dec 16 updated: only 15 min available. Five three-minute fundamentals steps in
+  `apps/prep-tracker/practice/ica-visual-plan.html`. Account basics start Thursday, before extensions.
+  Thu: 15 min Maximum Average Subarray I, 60 min ranking/transfers/regression checks (75 total).
+  Finish level 1 first if needed and cover fewer extensions. Fri and Sat: 15-minute drills each.
+  Sun: 90-minute unseen-domain progressive mock. Mon: repair one gap and platform practice,
+  45–60 min. Tue: 10–15 min warm-up, then assessment in evening. Dates and times are CDMX.
+- Seven dated blocks remain essential. Account history/task queue and the 16 algorithms are
+  optional reference, with saved IDs preserved. Two Sum's existing completion is retained.
+  These blocks replace the normal queue and evening topics. Omit missed short drills.
+- Refresh classes, `self`, methods, dict/set/list operations, sorting keys, validation, return values,
+  and test design. Use helper functions or composition when needed. Do not schedule a pattern survey,
+  advanced algorithms, system design, or infrastructure as part of this short prep window.
+- Brief: `apps/prep-tracker/practice/ica.html`; guide: tracker README section 7; blank starter:
+  `fundamentals/industry_coding/accounts.py`. The student writes code and tests. Original exercises
+  are not actual Nubank questions. Preserve progress; record validated levels and failures honestly.
 
 ### Roadmap Focus Before Sprint: Grids
 

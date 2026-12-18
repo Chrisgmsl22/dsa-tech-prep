@@ -1,0 +1,95 @@
+<div id="ica-visual-plan">
+  <style>
+    #ica-visual-plan { font: 400 var(--font-size-base, 15px)/1.5 system-ui, sans-serif; color: var(--foreground, CanvasText); background: var(--background, Canvas); display: grid; gap: 16px; padding: 12px 0; }
+    #ica-visual-plan h2 { font-size: 1.25em; margin: 0; }
+    #ica-visual-plan h3 { font-size: 1.08em; margin: 0; }
+    #ica-visual-plan .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    #ica-visual-plan .content { display: grid; gap: 14px; }
+    #ica-visual-plan .record { display: grid; gap: 12px; padding: 18px; background: color-mix(in srgb, var(--viz-series-1, var(--foreground, CanvasText)) 7%, var(--background, Canvas)); border-radius: 10px; }
+    #ica-visual-plan .comparison { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+    #ica-visual-plan .caption { font-weight: 500; }
+    #ica-visual-plan .datum { font-family: ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+    #ica-visual-plan .week { display: grid; gap: 0; }
+    #ica-visual-plan .day { display: grid; grid-template-columns: 100px 85px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border, currentColor); align-items: start; }
+    #ica-visual-plan .heading { padding-right: 90px; }
+    #ica-visual-plan [hidden] { display: none; }
+    @media (max-width: 480px) { #ica-visual-plan .comparison { grid-template-columns: 1fr; } #ica-visual-plan .day { grid-template-columns: 1fr; gap: 3px; } }
+  </style>
+  <div class="heading"><h2>ICA preparation, one step at a time</h2></div>
+  <div class="controls" role="group" aria-label="Choose a view">
+    <button type="button" class="btn" data-view="refresh" aria-pressed="true">Tonight · 15 minutes</button>
+    <button type="button" class="btn" data-view="levels" aria-pressed="false">Example · four levels</button>
+    <button type="button" class="btn" data-view="week" aria-pressed="false">Remaining week</button>
+  </div>
+  <div id="ica-content" class="content" aria-live="polite">
+    <h3>Step 1 of 5 · 0–3 minutes · Choose the data</h3>
+    <div class="record"><div class="caption">Dictionary · set · list</div><div class="datum">name → value     unique names     ordered events</div><div>Practice prompt: name one use for each structure in a small program.</div></div>
+  </div>
+  <div id="ica-step-controls" class="controls" role="group" aria-label="Choose a step"></div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("ica-visual-plan");
+  const content = root.querySelector("#ica-content");
+  const steps = root.querySelector("#ica-step-controls");
+  const refresh = [
+    {title:"Choose the data",time:"0–3 minutes",label:"Dictionary · set · list",example:"name → value     unique names     ordered events",task:"Name one use for each structure in a small program."},
+    {title:"Class and instance state",time:"3–6 minutes",label:"A class groups state and related methods",example:"class Counter:\n    def __init__(self):\n        self.value = 0",task:"Explain what self refers to. Predict the starting values of two separate Counter objects."},
+    {title:"Method, condition, return",time:"6–9 minutes",label:"Input → check → result",example:"read(known_name) → 0\nread(unknown_name) → None",task:"Explain why 0 and None mean different things. Write one condition that tells them apart."},
+    {title:"Filter and sort",time:"9–12 minutes",label:"One selection rule · explicit ordering · tie rule",example:"Input: [(zoe, 10), (ana, 10), (ben, 4)]\nOrder: score descending, name ascending",task:"Write the resulting name order by hand. Say what should happen with an empty input."},
+    {title:"Check behavior",time:"12–15 minutes",label:"Normal case · boundary case · failed operation",example:"Valid input → expected result\nBoundary input → expected result\nInvalid operation → state unchanged",task:"Write three test cases in plain English for a counter that rejects negative increments. Stop at 15 minutes."}
+  ];
+  const levels = [
+    {title:"Basic operations",added:"Create accounts, deposit, read balances",call:'create("ana"); deposit("ana", 120)\ncreate("ben"); deposit("ben", 80)',result:"ana: 120 cents\nben: 80 cents",keep:"Duplicate creates and invalid deposits must fail without changing balances."},
+    {title:"Queries and ranking",added:"Add top_deposits(k)",call:"top_deposits(2)",result:'["ana", "ben"]\nBalances remain 120 and 80',keep:"Creating, depositing, and reading balances must still work. Define a tie-breaker."},
+    {title:"State changes across records",added:"Add transfers between accounts",call:'transfer("ana", "ben", 30)',result:"ana: 90 cents\nben: 110 cents",keep:'Failed transfers change nothing. top_deposits(2) stays ["ana", "ben"]: transfers are not deposits.'},
+    {title:"Extend stored information",added:"Add an operation history",call:'Fresh run of the earlier sample calls,\nthen history("ana")',result:'[("deposit", 120),\n ("transfer_out", 30)]',keep:"Replay the sample from a fresh instance after adding history. Earlier balances, queries, and transfers must still pass."}
+  ];
+  const week = [
+    ["Wed 16","15 min","Fundamentals refresh only. Stop after five small steps."],
+    ["Thu 17","75 min","15 min LeetCode review, then 60 min account basics and extensions as time permits."],
+    ["Fri 18","15 min","Sorting, filtering, and ties."],
+    ["Sat 19","15 min","Small tests for edge cases and unchanged state after failure."],
+    ["Sun 20","90 min","Unassisted mock. New domain, four progressive levels."],
+    ["Mon 21","45–60 min","Repair one observed gap. Practice in the CodeSignal editor."],
+    ["Tue 22","10–15 min","Light warm-up. Assessment in the evening: 90 min plus setup."]
+  ];
+  let state = {view:"refresh",step:0,level:0};
+  const esc = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function restore(saved) {
+    const s = saved && saved.privateContent;
+    if (!s) return;
+    if (["refresh","levels","week"].includes(s.view)) state.view=s.view;
+    if (Number.isInteger(s.step) && s.step>=0 && s.step<refresh.length) state.step=s.step;
+    if (Number.isInteger(s.level) && s.level>=0 && s.level<levels.length) state.level=s.level;
+  }
+  function render() {
+    root.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===state.view)));
+    steps.hidden=state.view==="week";
+    if (state.view==="refresh") {
+      const s=refresh[state.step];
+      content.innerHTML=`<h3>Step ${state.step+1} of 5 · ${esc(s.time)} · ${esc(s.title)}</h3><div class="record"><div class="caption">${esc(s.label)}</div><pre class="datum">${esc(s.example)}</pre><div>Practice prompt: ${esc(s.task)}</div></div>`;
+      steps.innerHTML=refresh.map((s,i)=>`<button type="button" class="btn" data-step="${i}" aria-pressed="${state.step===i}" aria-label="Step ${i+1}: ${esc(s.title)}">Step ${i+1}</button>`).join("");
+    } else if(state.view==="levels") {
+      const s=levels[state.level];
+      content.innerHTML=`<h3>Level ${state.level+1} of 4 · ${esc(s.title)}</h3><div>Illustrative training example · same program throughout · not a prediction of the test</div><div class="record"><div class="caption">New requirement: ${esc(s.added)}</div><div class="comparison"><div><div class="caption">Example call</div><pre class="datum">${esc(s.call)}</pre></div><div><div class="caption">Expected result</div><pre class="datum">${esc(s.result)}</pre></div></div></div><div><strong>Still required:</strong> ${esc(s.keep)}</div>`;
+      steps.innerHTML=levels.map((s,i)=>`<button type="button" class="btn" data-level="${i}" aria-pressed="${state.level===i}" aria-label="Level ${i+1}: ${esc(s.title)}">Level ${i+1}</button>`).join("");
+    } else {
+      content.innerHTML=`<h3>December 16–22 · Mexico City time</h3><div class="week">${week.map(([day,time,work])=>`<div class="day"><strong>${esc(day)}</strong><span>${esc(time)}</span><span>${esc(work)}</span></div>`).join("")}</div>`;
+      steps.innerHTML="";
+    }
+  }
+  root.addEventListener("click",event=>{
+    const b=event.target.closest("button"); if(!b || !root.contains(b))return;
+    if(b.dataset.view)state.view=b.dataset.view;
+    if(b.dataset.step!==undefined)state.step=Number(b.dataset.step);
+    if(b.dataset.level!==undefined)state.level=Number(b.dataset.level);
+    render();
+    const host=window.openai;
+    if(host && typeof host.setWidgetState==="function") Promise.resolve(host.setWidgetState({modelContent:{view:state.view,step:state.step+1,level:state.level+1},privateContent:state})).catch(()=>{});
+  });
+  restore(window.openai && window.openai.widgetState);
+  window.addEventListener("openai:set_globals",event=>{restore(event.detail && event.detail.globals && event.detail.globals.widgetState);render();});
+  render();
+})();
+</script>

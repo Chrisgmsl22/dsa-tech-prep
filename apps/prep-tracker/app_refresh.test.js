@@ -200,16 +200,31 @@ test("an empty sprint hides its badge; New rows and scheduled All statuses get t
   assert.match(row(true), /class="row__status is-scheduled"/);
 });
 
-test("the active sprint renders and every exercise maps to the correct catalog problem", async () => {
+test("the ICA sprint renders local practice tasks and preserves the algorithm reference list", async () => {
   const app = await loadApp(fakeServer(seed()));
   app.run('VIEW = "sprint"; render()');
   assert.match(app.run("introEl.innerHTML"), /Nubank MX sprint/);
-  assert.match(app.run("listEl.innerHTML"), /Session 1/);
-  assert.strictEqual(app.run('SPRINT.filter(s => s.pri === "essential").length'), 10);
-  assert.strictEqual(app.run('SPRINT.filter(s => s.pri === "stretch").length'), 6);
+  assert.match(app.run("listEl.innerHTML"), /Block 1/);
+  assert.match(app.run("introEl.innerHTML"), /Industry Coding Assessment/);
+  assert.strictEqual(app.run('SPRINT.filter(s => s.pri === "essential").length'), 7);
+  assert.strictEqual(app.run('SPRINT.filter(s => s.pri === "optional").length'), 17);
   assert.strictEqual(app.run("new Set(SPRINT.map(s => s.slug)).size === SPRINT.length"), true);
-  assert.strictEqual(app.run("SPRINT.every(s => PROBLEM_BY_ID[s.maps]?.title === s.title && SPRINT_GROUP_BY_N[s.g])"), true);
-  assert.strictEqual(app.run('SPRINT.every(s => s.url === "https://leetcode.com/problems/" + s.slug + "/")'), true);
+  assert.strictEqual(app.run("SPRINT.every(s => SPRINT_GROUP_BY_N[s.g] && (s.maps ? PROBLEM_BY_ID[s.maps]?.title === s.title : Boolean(s.file)))"), true);
+  assert.strictEqual(app.run('SPRINT.filter(s => s.maps).every(s => s.url === "https://leetcode.com/problems/" + s.slug + "/")'), true);
+  for (const task of JSON.parse(app.run('JSON.stringify(SPRINT.filter(s => !s.maps))'))) {
+    const [file, anchor] = task.url.split("#");
+    const brief = fs.readFileSync(path.join(__dirname, file), "utf8");
+    assert.ok(brief.includes(`id="${anchor}"`), `brief anchor exists for ${task.slug}`);
+  }
+});
+
+test("original ICA practice uses its local brief label and explicit work path", async () => {
+  const app = await loadApp(fakeServer(seed()));
+  assert.strictEqual(app.run('sprintFilePath(SPRINT.find(s => s.slug === "ica-account-basics"))'), "fundamentals/industry_coding/accounts.py");
+  const panel = app.run('sprintPanelHTML(SPRINT.find(s => s.slug === "ica-account-basics"), {trigger: ""})');
+  assert.match(panel, /href="practice\/ica.html#accounts-1"/);
+  assert.match(panel, /Open practice brief/);
+  assert.doesNotMatch(panel, /Open on LeetCode/);
 });
 
 test("sprint reviews use dated files and first attempts use canonical pattern paths", async () => {
@@ -219,7 +234,7 @@ test("sprint reviews use dated files and first attempts use canonical pattern pa
   assert.strictEqual(suggested("two-sum"), `reps/${today}_two-sum.py`, "existing code with a stale catalog flag");
   assert.strictEqual(suggested("valid-anagram"), `reps/${today}_valid-anagram.py`);
   assert.strictEqual(suggested("merge-intervals"), "patterns/arrays_and_strings/merge_intervals.py");
-  assert.strictEqual(app.run('sprintFilePath({g: 1, slug: "uncatalogued-problem"})'), "patterns/hashmaps_and_sets/uncatalogued_problem.py");
+  assert.strictEqual(app.run('sprintFilePath({g: 9, slug: "uncatalogued-problem"})'), "patterns/hashmaps_and_sets/uncatalogued_problem.py");
 });
 
 test("sprint status and notes persist without changing catalog grades or the daily window", async () => {
