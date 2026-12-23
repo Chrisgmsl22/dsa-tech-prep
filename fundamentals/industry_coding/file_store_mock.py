@@ -102,7 +102,7 @@ class FileRegistry:
         
         # get all current files
         allFiles: list[tuple[str, int]] = [(name, obj.size) for name, obj in self.registry.items() ]
-        # print(allFiles)
+        print(allFiles)
         if not prefix or prefix == "":
             return allFiles
         
@@ -152,17 +152,18 @@ assert newRegistry.size("/a") is None
 # Part 2: filtering
 newRegistry.add("/a", 20)
 newRegistry.add("/b", 20)
-newRegistry.add("/dir/c", 5)
+newRegistry.add("/c", 50)
 
 # part 3 owners and quotas
-print(newRegistry.largest("/", 2))
+print(newRegistry.largest("", 2))
 print(newRegistry.largest("/dir/", 3))
-print(newRegistry.create_user("ana", 10))
-print(newRegistry.add("/x", 10, "ana"))
-print(newRegistry.add("/y", 1, "ana")) # Expect false
-print(newRegistry.usage("ana"))
-print(newRegistry.delete("/x"))
-print(newRegistry.usage("ana"))
+
+#print(newRegistry.create_user("ana", 10))
+#print(newRegistry.add("/x", 10, "ana"))
+#print(newRegistry.add("/y", 1, "ana")) # Expect false
+#print(newRegistry.usage("ana"))
+#print(newRegistry.delete("/x"))
+#print(newRegistry.usage("ana"))
 
 
 # part 4, merge users
