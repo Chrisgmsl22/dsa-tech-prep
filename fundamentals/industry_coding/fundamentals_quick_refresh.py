@@ -68,3 +68,12 @@ print(summ(1, 2))
 names = ["Sam", "Trey", "Nicholas", "Maximiliano", "Ki"]
 names.sort(key= len)
 print(names)
+
+
+# Filtering. For now, let's use Python's built in filter function, which requires to give it 2 things: collectible and a funtion to determine which one s
+# to filter out.
+grades = [91, 32, 83, 44, 75, 56, 67]
+# Passing grades are the ones that are above 60 units
+filterFunc = lambda x: x > 60
+passingGrades = filter(filterFunc, grades)
+print(f"Passing grades are: {list(passingGrades)}")

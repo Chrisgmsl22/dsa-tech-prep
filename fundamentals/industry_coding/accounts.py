@@ -22,19 +22,44 @@
 # Start with __init__ and create. Check the three calls in step 1 before moving on.
 
 
+class Account:
+    def __init__(self, id: str) -> None:
+        self.id = id
+        self.balance = 0
+    
+
+
 class AccountStore:
     def __init__(self):
         # Choose your own representation.
-        pass
-
+        self.accounts: dict[str, Account] = {}
+        
     def create(self, account_id: str) -> bool:
         """Create at balance zero; reject empty or duplicate IDs."""
-        raise NotImplementedError
-
+        if not account_id or account_id == "": return False
+        if account_id in self.accounts: return False # I know is linear lookup
+        
+        newAcct = Account(account_id)
+        self.accounts[account_id] = newAcct
+        
+        return True
     def deposit(self, account_id: str, amount: int) -> int | None:
         """Return new balance; None for an unknown ID or nonpositive amount."""
-        raise NotImplementedError
+        if not account_id or account_id == "": return None
+        
+        # We need to perform a lookup first
+        if account_id not in self.accounts: return None
+        if amount <= 0: return None
+        
+        existingAcct = self.accounts[account_id]
+        existingAcct.balance += amount
+        
+        return existingAcct.balance
 
     def balance(self, account_id: str) -> int | None:
         """Return the balance, or None for an unknown account."""
-        raise NotImplementedError
+        if not account_id or account_id == "": return None
+        if account_id not in self.accounts: return None
+        
+        return self.accounts[account_id].balance
+            
